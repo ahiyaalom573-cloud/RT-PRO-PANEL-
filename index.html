@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RT PRO - VIP ACCESS</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.10.0/firebase-database-compat.js"></script>
+
+    <style>
+        /* New Premium Gaming Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Teko:wght@500;700&display=swap');
+
+        body {
+            margin: 0; font-family: 'Montserrat', sans-serif;
+            background-color: #050505; color: #fff; overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 3D Animated Background */
+        .bg-gradient {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;
+            background: linear-gradient(45deg, #050111, #1b0033, #001133, #050111);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+        /* Moving 3D Grid */
+        .grid-3d {
+            position: fixed; bottom: 0; left: 0; width: 100vw; height: 60vh; z-index: -1;
+            background-image: linear-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(139, 92, 246, 0.3) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(600px) rotateX(75deg) translateY(100px) translateZ(-200px);
+            animation: gridMove 3s linear infinite;
+        }
+        @keyframes gridMove { from { background-position: 0 0; } to { background-position: 0 40px; } }
+
+        /* Typography */
+        .title-font { font-family: 'Teko', sans-serif; letter-spacing: 1px; }
+        
+        .nav-bar { background: rgba(5, 5, 10, 0.8); backdrop-filter: blur(10px); border-bottom: 2px solid #8b5cf6; }
+
+        /* Cyber Search Box */
+        .cyber-search {
+            background: rgba(10, 10, 20, 0.8);
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            display: flex; align-items: center; padding: 5px;
+            transition: 0.3s;
+        }
+        .cyber-search:focus-within { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8); border-color: #d8b4fe; transform: scale(1.02); }
+        .cyber-input { background: transparent; color: #fff; font-size: 18px; font-weight: bold; width: 100%; border: none; outline: none; padding: 15px; text-transform: uppercase; text-align: center; letter-spacing: 2px; }
+        .cyber-input::placeholder { color: rgba(255,255,255,0.3); }
+
+        /* Modern Banners */
+        .banner { width: 100%; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
+
+        /* Result Card (NO IMAGE) */
+        .result-card {
+            background: linear-gradient(135deg, rgba(20,0,40,0.9), rgba(0,10,30,0.9));
+            border: 2px solid #a855f7; border-radius: 16px; padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(168, 85, 247, 0.2);
+            animation: popUp 0.4s ease-out; text-align: center;
+        }
+        @keyframes popUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* Download Button */
+        .dl-btn {
+            background: linear-gradient(90deg, #d946ef, #8b5cf6);
+            color: white; font-family: 'Teko', sans-serif; font-size: 24px; font-weight: bold; letter-spacing: 2px;
+            padding: 15px; width: 100%; border-radius: 10px; border: none; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(217, 70, 239, 0.4); transition: 0.2s; display: block; text-decoration: none;
+        }
+        .dl-btn:active { transform: scale(0.95); }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; left: -100%; top: 0; width: 85%; height: 100%;
+            background: rgba(5,5,15,0.98); border-right: 2px solid #8b5cf6;
+            z-index: 1000; transition: 0.4s; padding: 30px; backdrop-filter: blur(15px);
+        }
+        .sidebar.active { left: 0; }
+        .social-btn { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 8px; font-weight: bold; margin-bottom: 15px; text-decoration: none; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- Backgrounds -->
+    <div class="bg-gradient"></div>
+    <div class="grid-3d"></div>
+
+    <!-- Nav -->
+    <nav class="nav-bar p-4 sticky top-0 z-50 flex justify-between items-center">
+        <button onclick="toggleMenu()" class="text-2xl text-purple-400"><i class="fas fa-bars-staggered"></i></button>
+        <h1 class="text-3xl title-font text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 m-0 leading-none">RT PRO GAMING</h1>
+        <div class="w-8"></div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="flex justify-between items-center mb-10 border-b border-purple-500/30 pb-4">
+            <h2 class="text-2xl title-font text-white">MENU</h2>
+            <button onclick="toggleMenu()" class="text-white/50 hover:text-red-400 text-2xl"><i class="fas fa-times"></i></button>
+        </div>
+        <a href="https://youtube.com/@rtprogaming20" target="_blank" class="social-btn bg-red-900/30 text-red-400 border-red-500/30">
+            <i class="fab fa-youtube text-2xl"></i> YOUTUBE CHANNEL
+        </a>
+        <a href="https://t.me/rtprogaming20" target="_blank" class="social-btn bg-blue-900/30 text-blue-400 border-blue-500/30">
+            <i class="fab fa-telegram-plane text-2xl"></i> JOIN TELEGRAM
+        </a>
+    </div>
+
+    <!-- Main -->
+    <main class="p-6 relative z-10 max-w-md mx-auto mt-6">
+        
+        <!-- Search Box -->
+        <div class="cyber-search mb-10">
+            <input id="searchInput" onkeyup="checkCode()" type="text" placeholder="ENTER YOUR PASSWORD " class="cyber-input">
+        </div>
+
+        <!-- Normal View (Promo) -->
+        <div id="normal-view">
+            <div class="bg-black/50 border border-purple-500/30 p-5 rounded-xl mb-8 backdrop-blur-sm text-center">
+                <i class="fas fa-lock text-3xl text-purple-400 mb-3"></i>
+                <h3 class="title-font text-2xl text-white mb-2">RESTRICTED AREA</h3>
+                <p class="text-xs text-slate-300 font-semibold leading-relaxed">Enter your 100%  VIP PASSWORD 🔑 Code in the box above to unlock your files.</p>
+            </div>
+
+            <!-- Banners -->
+            <img src="https://i.postimg.cc/tCsPsd9b/file-00000000b35c71fa9d29b4978512521d.png" class="banner">
+            <img src="https://i.postimg.cc/hvfJ7gW8/file-000000000ce07207a212b425e5d6ebfc.png" class="banner">
+        </div>
+
+        <!-- Hidden Result View -->
+        <div id="result-view" class="hidden">
+            <!-- Injected by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        const firebaseConfig = { apiKey: "AIzaSyBasRXnXynibvk54rfhp29U2oNoN2IyYGI", authDomain: "rt-pro-cash.firebaseapp.com", projectId: "rt-pro-cash", databaseURL: "https://rt-pro-cash-default-rtdb.firebaseio.com" };
+        firebase.initializeApp(firebaseConfig); const db = firebase.database();
+
+        function toggleMenu() { document.getElementById('sidebar').classList.toggle('active'); }
+
+        function checkCode() {
+            const input = document.getElementById('searchInput').value.trim();
+            const normalView = document.getElementById('normal-view');
+            const resultView = document.getElementById('result-view');
+
+            if(input.length < 2) {
+                normalView.style.display = "block";
+                resultView.classList.add('hidden');
+                return;
+            }
+
+            db.ref('elite_panels').orderByChild('code').equalTo(input).once('value', snap => {
+                if(snap.exists()) {
+                    normalView.style.display = "none";
+                    resultView.classList.remove('hidden');
+                    
+                    let html = '';
+                    snap.forEach(child => {
+                        const data = child.val();
+                        // 100% Fixed Download Button (Direct link logic)
+                        html += `
+                            <div class="result-card">
+                                <span class="bg-green-500/20 text-green-400 border border-green-500/50 px-3 py-1 rounded text-xs font-bold mb-4 inline-block"><i class="fas fa-check-circle"></i> CODE MATCHED</span>
+                                
+                                <h3 class="title-font text-4xl text-white mb-2 leading-none">${data.name}</h3>
+                                <p class="text-xs text-purple-300 font-bold mb-6">STATUS: ONLINE & SAFE</p>
+                                
+                                <button onclick="downloadFile('${data.link}')" class="dl-btn">
+                                    <i class="fas fa-cloud-download-alt mr-2"></i> DOWNLOAD NOW
+                                </button>
+                            </div>
+                        `;
+                    });
+                    resultView.innerHTML = html;
+                } else {
+                    normalView.style.display = "block";
+                    resultView.classList.add('hidden');
+                }
+            });
+        }
+
+        // Action for download button to ensure it works properly
+        function downloadFile(url) {
+            // Checks if url starts with http, if not adds it to prevent errors
+            if (!url.match(/^https?:\/\//i)) {
+                url = 'http://' + url;
+            }
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
